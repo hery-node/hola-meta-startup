@@ -1,16 +1,68 @@
 {
     "app": {
-        "title": "Hola Meta 应用",
+        "title": "Hola Startup",
+        "login": "登录",
+        "logout": "退出",
         "menu": {
-            "management": "管理",
+            "main": "主页",
+            "home": "首页",
+            "admin": "管理",
             "users": "用户"
         }
     },
+    "login": {
+        "subtitle": "登录您的账户",
+        "email": "邮箱",
+        "password": "密码",
+        "submit": "登录",
+        "error": "登录失败，请检查您的账号密码。",
+        "no_account": "还没有账户？",
+        "create_account": "注册"
+    },
+    "register": {
+        "title": "创建账户",
+        "subtitle": "注册新账户",
+        "name": "姓名",
+        "submit": "注册",
+        "error": "注册失败，请重试。",
+        "has_account": "已有账户？"
+    },
+    "validation": {
+        "email_required": "请输入邮箱",
+        "email_invalid": "请输入有效的邮箱地址",
+        "password_required": "请输入密码",
+        "name_required": "请输入姓名"
+    },
+    "home": {
+        "welcome": "欢迎",
+        "description": "您已作为普通用户登录。"
+    },
     "user": {
         "_label": "用户",
+        "email": "邮箱",
+        "email_hint": "用户邮箱地址",
         "name": "姓名",
-        "name_hint": "输入用户名",
+        "name_hint": "请输入用户名",
         "password": "密码",
-        "password_hint": "输入密码"
+        "password_hint": "请输入密码",
+        "role": "角色",
+        "role_hint": "",
+        "status": "状态",
+        "status_hint": "",
+        "auth_provider": "认证方式",
+        "auth_provider_hint": "",
+        "last_login_at": "最后登录",
+        "last_login_at_hint": "",
+        "login_count": "登录次数",
+        "login_count_hint": "",
+        "created_at": "创建时间",
+        "created_at_hint": ""
+    },
+    "type": {
+        "role_admin": "管理员",
+        "role_user": "用户",
+        "user_status_active": "活跃",
+        "user_status_inactive": "停用",
+        "auth_provider_local": "本地"
     }
 }

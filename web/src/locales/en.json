@@ -1,16 +1,68 @@
 {
   "app": {
-    "title": "Hola Meta App",
+    "title": "Hola Startup",
+    "login": "Login",
+    "logout": "Logout",
     "menu": {
-      "management": "Management",
+      "main": "Main",
+      "home": "Home",
+      "admin": "Admin",
       "users": "Users"
     }
   },
+  "login": {
+    "subtitle": "Sign in to your account",
+    "email": "Email",
+    "password": "Password",
+    "submit": "Sign In",
+    "error": "Login failed. Please check your credentials.",
+    "no_account": "Don't have an account?",
+    "create_account": "Register"
+  },
+  "register": {
+    "title": "Create Account",
+    "subtitle": "Register a new account",
+    "name": "Name",
+    "submit": "Register",
+    "error": "Registration failed. Please try again.",
+    "has_account": "Already have an account?"
+  },
+  "validation": {
+    "email_required": "Email is required",
+    "email_invalid": "Please enter a valid email",
+    "password_required": "Password is required",
+    "name_required": "Name is required"
+  },
+  "home": {
+    "welcome": "Welcome",
+    "description": "You are logged in as a regular user."
+  },
   "user": {
     "_label": "User",
+    "email": "Email",
+    "email_hint": "User email address",
     "name": "Name",
     "name_hint": "Enter user name",
     "password": "Password",
-    "password_hint": "Enter password"
+    "password_hint": "Enter password",
+    "role": "Role",
+    "role_hint": "",
+    "status": "Status",
+    "status_hint": "",
+    "auth_provider": "Auth Provider",
+    "auth_provider_hint": "",
+    "last_login_at": "Last Login",
+    "last_login_at_hint": "",
+    "login_count": "Login Count",
+    "login_count_hint": "",
+    "created_at": "Created At",
+    "created_at_hint": ""
+  },
+  "type": {
+    "role_admin": "Admin",
+    "role_user": "User",
+    "user_status_active": "Active",
+    "user_status_inactive": "Inactive",
+    "auth_provider_local": "Local"
   }
 }
