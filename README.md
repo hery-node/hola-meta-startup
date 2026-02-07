@@ -2,6 +2,22 @@
 
 A starter template for building applications with [hola-server](https://github.com/hery-node/hola-server) and [hola-web](https://github.com/hery-node/hola-web). Clone this repo and start building immediately — no complex setup required.
 
+## Features
+
+- **User Authentication** — Login & registration with JWT session management
+- **Role-Based Access Control** — Admin and user roles with route protection
+- **Admin Console** — User management with full CRUD operations
+- **User Console** — Home dashboard for regular users
+- **Custom Type System** — Int-enum types for role, status, and auth provider with i18n labels
+- **i18n Support** — English and Chinese translations
+
+## Default Accounts
+
+| Email | Password | Role |
+|-------|----------|------|
+| `admin@app.com` | `admin` | Admin |
+| `demo@app.com` | `demo` | User |
+
 ## Prerequisites
 
 - [Bun](https://bun.sh) 1.0+
@@ -44,23 +60,28 @@ Open http://localhost:8080 in your browser.
 ```
 hola-meta-startup/
 ├── server/                    # Backend API (Elysia + hola-server)
-│   ├── package.json
-│   ├── tsconfig.json
 │   └── src/
-│       ├── main.ts            # Server entry point
-│       ├── setting.ts         # Configuration (ports, DB, auth)
+│       ├── main.ts            # Server entry, seeds default users
+│       ├── setting.ts         # Config (ports, DB, roles, auth)
+│       ├── core/
+│       │   └── type.ts        # Custom types (role, user_status, auth_provider)
 │       └── router/
-│           └── user.ts        # Sample user CRUD router
+│           └── user.ts        # User CRUD + login/register/role endpoints
 ├── web/                       # Frontend (Vue 3 + Vuetify + hola-web)
-│   ├── package.json
-│   ├── vite.config.ts
-│   ├── index.html
 │   └── src/
-│       ├── main.ts            # App entry point
+│       ├── main.ts            # App entry, routes, auth guard
 │       ├── App.vue            # Root component with navbar
+│       ├── core/
+│       │   └── type.ts        # Client-side type definitions (mirrors server)
 │       ├── locales/           # i18n translations (en, zh)
+│       ├── components/
+│       │   └── NavBar.vue     # Navigation bar with role-based menus
 │       └── views/
-│           └── UserView.vue   # Sample CRUD view
+│           ├── LoginView.vue       # Login page
+│           ├── RegisterView.vue    # Registration page
+│           ├── HomeView.vue        # User home dashboard
+│           └── admin/
+│               └── UserManageView.vue  # Admin user management (CRUD)
 └── README.md
 ```
 
@@ -93,18 +114,6 @@ const router: Elysia = init_router({
 export default router;
 ```
 
-Then register it in `server/src/main.ts`:
-
-```typescript
-import productRouter from './router/product.js';
-// ...
-const app = new Elysia()
-  // ... existing plugins
-  .use(userRouter)
-  .use(productRouter)  // Add new router
-  // ...
-```
-
 ### 2. Web — Create a View
 
 Create `web/src/views/ProductView.vue`:
@@ -123,18 +132,34 @@ const sortDesc = [false];
 </template>
 ```
 
-Then add the route in `web/src/main.ts`:
+### 3. Web — Add Route and Menu
+
+Add route in `web/src/main.ts`:
 
 ```typescript
 import ProductView from './views/ProductView.vue'
 
 const routes = [
-  { path: '/', name: 'user', component: UserView },
+  // ... existing routes
   { path: '/product', name: 'product', component: ProductView },
 ]
 ```
 
-### 3. Web — Add i18n Labels
+Add menu in `web/src/main.ts`:
+
+```typescript
+export const getUserMenus = (t: (key: string) => string) => [
+  {
+    title: t('app.menu.main'),
+    menus: [
+      { icon: 'mdi-home', title: t('app.menu.home'), route: '/' },
+      { icon: 'mdi-package-variant', title: t('app.menu.products'), route: '/product' },
+    ],
+  },
+]
+```
+
+### 4. Web — Add i18n Labels
 
 Add to `web/src/locales/en.json`:
 
@@ -152,22 +177,6 @@ Add to `web/src/locales/en.json`:
 }
 ```
 
-### 4. Web — Add Menu Item
-
-In `web/src/App.vue`, add to the menus array:
-
-```typescript
-const menus = computed(() => [
-  {
-    title: t("app.menu.management"),
-    menus: [
-      { icon: "mdi-account", title: t("app.menu.users"), route: "/" },
-      { icon: "mdi-package-variant", title: t("app.menu.products"), route: "/product" },
-    ],
-  },
-]);
-```
-
 ## Configuration
 
 ### Server Settings (`server/src/setting.ts`)
@@ -176,9 +185,10 @@ const menus = computed(() => [
 |---------|---------|-------------|
 | `server.service_port` | `8088` | API server port |
 | `server.client_web_url` | `['http://localhost:8080']` | Allowed CORS origins |
-| `mongo.url` | `mongodb://127.0.0.1/hola` | MongoDB connection URL |
+| `mongo.url` | `mongodb://127.0.0.1/hola_startup` | MongoDB connection URL |
 | `encrypt.key` | placeholder | Encryption key (**change in production**) |
 | `server.session.secret` | placeholder | JWT secret (**change in production**) |
+| `roles` | `admin, user` | Role definitions |
 
 ### Web Settings (`web/src/main.ts`)
 
