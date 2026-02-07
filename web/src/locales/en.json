@@ -1,0 +1,16 @@
+{
+  "app": {
+    "title": "Hola Meta App",
+    "menu": {
+      "management": "Management",
+      "users": "Users"
+    }
+  },
+  "user": {
+    "_label": "User",
+    "name": "Name",
+    "name_hint": "Enter user name",
+    "password": "Password",
+    "password_hint": "Enter password"
+  }
+}

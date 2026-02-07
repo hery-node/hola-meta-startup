@@ -1,0 +1,16 @@
+{
+    "app": {
+        "title": "Hola Meta 应用",
+        "menu": {
+            "management": "管理",
+            "users": "用户"
+        }
+    },
+    "user": {
+        "_label": "用户",
+        "name": "姓名",
+        "name_hint": "输入用户名",
+        "password": "密码",
+        "password_hint": "输入密码"
+    }
+}
